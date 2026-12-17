@@ -1,0 +1,18 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: nlr-store-holyarrs_holyarrs_1
+      APP_PORT: 6262
+
+  holyarrs:
+    image: # <-- Pega aquí la imagen exacta de Docker de HolyArrs (ej. usuario/holyarrs:latest)
+    restart: on-failure
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Puerto_Rico
+    volumes:
+      - holyarrs_config:/config
+      - /external/mass/data:/data
